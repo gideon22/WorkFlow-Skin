@@ -96,6 +96,7 @@ export type BrewHomeSettings = {
   liveWidgets: BrewGauge[];
   gaugeRanges: BrewGaugeRanges;
   bagGuidanceDocked?: boolean;
+  bagAcrossTop?: boolean;
   mainLayout?: BrewMainLayout;
   widgetLayouts?: { home?: WidgetLayouts<HomeWidget>; live?: WidgetLayouts<BrewGauge> };
   liveBagFields: LiveBagField[];
@@ -158,6 +159,7 @@ export function normalizeBrewHome(value: unknown, gaugeModel?: MachineModel): Br
   return { widgets, liveBagFields, ...normalizeBrewGauges(home.liveWidgets, home.gaugeRanges, gaugeModel),
     ...(mainLayout ? { mainLayout } : {}),
     ...(home.bagGuidanceDocked === false ? { bagGuidanceDocked: false } : {}),
+    ...(home.bagAcrossTop === true ? { bagAcrossTop: true } : {}),
     ...(homeLayout || liveLayout ? { widgetLayouts: { home: homeLayout, live: liveLayout } } : {}),
     model: home.model === "bengle" ? "bengle" : "de1", finish, benglePanel,
     caseColor: color(home.caseColor, MACHINE_FINISHES.custom.color),
